@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page validacion-page">
+    <h1 data-i18n="validacion.title">Validacion</h1>
+    <p class="subtitle" data-i18n="validacion.subtitle">CV y pruebas estadisticas.</p>
+    <h2 data-i18n="validacion.cv_title">Cross-Validation</h2>
+    <div id="cv-table-wrapper"><p>Cargando...</p></div>
+    <canvas id="cvChart" height="300"></canvas>
+    <h2 data-i18n="validacion.tests_title">Pruebas</h2>
+    <div class="tabs">
+        <button class="tab active" onclick="switchTab('serie')" data-i18n="validacion.tab_serie">Serie</button>
+        <button class="tab" onclick="switchTab('residuos')" data-i18n="validacion.tab_residuos">Residuos</button>
+        <button class="tab" onclick="switchTab('dm')" data-i18n="validacion.tab_dm">Diebold-Mariano</button>
+    </div>
+    <div id="tab-serie" class="tab-content active"></div>
+    <div id="tab-residuos" class="tab-content"></div>
+    <div id="tab-dm" class="tab-content"></div>
+</div>
+{% endblock %}

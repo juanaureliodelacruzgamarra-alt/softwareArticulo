@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page home-page">
+    <h1 data-i18n="home.title">Resumen Ejecutivo</h1>
+    <p class="subtitle" data-i18n="home.subtitle">Resultados del pipeline de forecasting.</p>
+    <div class="metrics-row" id="home-metrics">
+        <div class="metric-card"><span class="metric-label" data-i18n="home.school">Escuela</span><span class="metric-value" id="m-school">--</span></div>
+        <div class="metric-card"><span class="metric-label" data-i18n="home.family">Familia</span><span class="metric-value" id="m-family">--</span></div>
+        <div class="metric-card"><span class="metric-label" data-i18n="home.r2_score">R2 Score</span><span class="metric-value" id="m-r2">--</span></div>
+        <div class="metric-card"><span class="metric-label" data-i18n="home.mae">MAE (kg)</span><span class="metric-value" id="m-mae">--</span></div>
+        <div class="metric-card"><span class="metric-label" data-i18n="home.total_models">Total modelos</span><span class="metric-value" id="m-total">--</span></div>
+    </div>
+    <h2 data-i18n="home.rank_title">Top 5</h2>
+    <div id="home-top5-wrapper"><p>Cargando datos del pipeline...</p></div>
+    <h2 data-i18n="home.dataset_title">Dataset</h2>
+    <div id="home-dataset" class="dataset-info"></div>
+</div>
+{% endblock %}

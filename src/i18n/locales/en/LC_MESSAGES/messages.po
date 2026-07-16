@@ -1,0 +1,411 @@
+# English translations for Forecast Benchmark.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Forecast Benchmark project.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Forecast Benchmark 0.1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-07-16\n"
+"PO-Revision-Date: 2026-07-16\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: English\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "common.no_data"
+msgstr "Run the pipeline first to see results."
+
+msgid "common.seconds"
+msgstr "seconds"
+
+msgid "common.loading"
+msgstr "Loading pipeline (this may take ~20s the first time)..."
+
+msgid "sidebar.brand"
+msgstr "📊 Forecast Bench"
+
+msgid "sidebar.navigation"
+msgstr "Navigation"
+
+msgid "sidebar.page_home"
+msgstr "Home"
+
+msgid "sidebar.page_comparativa"
+msgstr "Comparison"
+
+msgid "sidebar.page_forecast"
+msgstr "Forecast"
+
+msgid "sidebar.page_validacion"
+msgstr "Validation"
+
+msgid "sidebar.page_eda"
+msgstr "EDA"
+
+msgid "sidebar.page_reportes"
+msgstr "Reports"
+
+msgid "sidebar.page_settings"
+msgstr "Settings"
+
+msgid "sidebar.dark_mode"
+msgstr "🌙 Dark"
+
+msgid "sidebar.light_mode"
+msgstr "☀️ Light"
+
+msgid "home.title"
+msgstr "Executive Summary"
+
+msgid "home.subtitle"
+msgstr "Results of the forecasting pipeline on the public retail dataset."
+
+msgid "home.winner"
+msgstr "Winning Model"
+
+msgid "home.school"
+msgstr "School"
+
+msgid "home.family"
+msgstr "Family"
+
+msgid "home.r2_score"
+msgstr "R² Score"
+
+msgid "home.mae"
+msgstr "MAE (kg)"
+
+msgid "home.rmse"
+msgstr "RMSE (kg)"
+
+msgid "home.total_models"
+msgstr "Total models evaluated"
+
+msgid "home.rank_title"
+msgstr "Top 5 Ranking"
+
+msgid "home.dataset_title"
+msgstr "Dataset"
+
+msgid "home.dataset_source"
+msgstr "Source: Kaggle — Store Item Demand Forecasting Challenge"
+
+msgid "home.dataset_series"
+msgstr "Series: Store 2, Item 28"
+
+msgid "home.total_days"
+msgstr "Total days"
+
+msgid "home.train_label"
+msgstr "Train"
+
+msgid "home.test_label"
+msgstr "Test"
+
+msgid "home.range_label"
+msgstr "Range"
+
+msgid "home.validation_duration"
+msgstr "Validation duration"
+
+msgid "comparativa.title"
+msgstr "Model Comparison Table"
+
+msgid "comparativa.subtitle"
+msgstr "Comparison of 12 models: 4 ML, 6 statistical, and 2 hybrid."
+
+msgid "comparativa.col_pos"
+msgstr "#"
+
+msgid "comparativa.col_model"
+msgstr "Model"
+
+msgid "comparativa.col_school"
+msgstr "School"
+
+msgid "comparativa.col_family"
+msgstr "Family"
+
+msgid "comparativa.col_mae"
+msgstr "MAE (kg)"
+
+msgid "comparativa.col_rmse"
+msgstr "RMSE (kg)"
+
+msgid "comparativa.col_r2"
+msgstr "R²"
+
+msgid "comparativa.col_mape"
+msgstr "MAPE %"
+
+msgid "comparativa.col_mase"
+msgstr "MASE"
+
+msgid "comparativa.col_theil"
+msgstr "Theil's U"
+
+msgid "comparativa.col_score"
+msgstr "Score"
+
+msgid "comparativa.chart_title"
+msgstr "Comparative Scores"
+
+msgid "forecast.title"
+msgstr "Interactive Forecast"
+
+msgid "forecast.subtitle"
+msgstr ""
+"Multi-step prediction using the winning model. Error accumulates with the "
+"forecast horizon."
+
+msgid "forecast.horizon_label"
+msgstr "Forecast horizon (days)"
+
+msgid "forecast.mae_note"
+msgstr "Winning model MAE on test set: {mae:.1f} kg"
+
+msgid "forecast.chart_title"
+msgstr "Forecast for {dias} days"
+
+msgid "forecast.table_expander"
+msgstr "View forecast numerical data"
+
+msgid "validacion.title"
+msgstr "Statistical Validation"
+
+msgid "validacion.subtitle"
+msgstr ""
+"Walk-forward cross-validation, stationarity tests, residual normality, and "
+"Diebold-Mariano."
+
+msgid "validacion.cv_title"
+msgstr "Walk-Forward Cross-Validation"
+
+msgid "validacion.cv_method"
+msgstr "Expanding window with 5 folds. Only the 4 ML models are evaluated."
+
+msgid "validacion.tests_title"
+msgstr "Statistical Tests"
+
+msgid "validacion.tab_serie"
+msgstr "Original Series"
+
+msgid "validacion.tab_residuos"
+msgstr "Winner Residuals"
+
+msgid "validacion.tab_dm"
+msgstr "Diebold-Mariano"
+
+msgid "validacion.estadistico"
+msgstr "Statistic"
+
+msgid "validacion.p_valor"
+msgstr "p-value"
+
+msgid "validacion.conclusion"
+msgstr "Conclusion"
+
+msgid "validacion.residuos_title"
+msgstr "Winner Residual Statistics"
+
+msgid "validacion.media"
+msgstr "Mean"
+
+msgid "validacion.std"
+msgstr "Std Dev"
+
+msgid "validacion.min"
+msgstr "Minimum"
+
+msgid "validacion.max"
+msgstr "Maximum"
+
+msgid "eda.title"
+msgstr "Exploratory Data Analysis (EDA)"
+
+msgid "eda.subtitle"
+msgstr "Figures generated from the exploratory analysis of the time series."
+
+msgid "eda.no_files"
+msgstr "No EDA figures found. Run the EDA script first."
+
+msgid "eda.files_found"
+msgstr "Files found in reports_output/"
+
+msgid "eda.eda_note"
+msgstr "To regenerate the figures, run the corresponding EDA script."
+
+msgid "eda.acf_title"
+msgstr "Autocorrelation (ACF)"
+
+msgid "eda.scores_title"
+msgstr "Comparative Scores"
+
+msgid "reportes.title"
+msgstr "Download Reports"
+
+msgid "reportes.subtitle"
+msgstr "Download complete results in PDF, Word, and Excel."
+
+msgid "reportes.excel"
+msgstr "Download Excel"
+
+msgid "reportes.excel_desc"
+msgstr "Comparison table, CV, hyperparameters, and statistical tests."
+
+msgid "reportes.word"
+msgstr "Download Word"
+
+msgid "reportes.word_desc"
+msgstr "Document with tables, charts, and interpretation."
+
+msgid "reportes.pdf"
+msgstr "Download PDF"
+
+msgid "reportes.pdf_desc"
+msgstr "PDF report (A4 landscape) with all results."
+
+msgid "reportes.no_file"
+msgstr "File not found. Generate reports first."
+
+msgid "reportes.regenerate"
+msgstr "To regenerate reports, run the reports script."
+
+msgid "reportes.preview_title"
+msgstr "Preview of what each report includes"
+
+msgid "reportes.preview_content"
+msgstr ""
+"**Excel**: 5 sheets — Cover, Comparison Table (12 models), Cross-Validation, Hyperparameters, Statistical Tests + ACF.\n"
+"\n"
+"**Word**: Formatted document with 12-model table, charts (ACF + Scores), interpretation, CV, hypothesis tests, and conclusion.\n"
+"\n"
+"**PDF**: Same content as Word in A4 landscape format with corporate green styled tables."
+
+msgid "reportes.size_label"
+msgstr "Size"
+
+msgid "reportes.not_generated"
+msgstr "(not generated)"
+
+msgid "settings.title"
+msgstr "Settings"
+
+msgid "settings.theme_title"
+msgstr "Theme"
+
+msgid "settings.current_theme"
+msgstr "Current theme: {theme}"
+
+msgid "settings.light_desc"
+msgstr "Light mode with corporate green palette."
+
+msgid "settings.dark_desc"
+msgstr "Dark mode with adapted green palette."
+
+msgid "settings.toggle_btn"
+msgstr "Switch to {target}"
+
+msgid "settings.about"
+msgstr "About"
+
+msgid "settings.about_text"
+msgstr ""
+"Forecast Benchmark — Standalone validation software for a 12-model "
+"forecasting pipeline on a public retail dataset (Kaggle Store Item Demand "
+"Forecasting). Based on the SIGECAM ML pipeline."
+
+msgid "charts.score_compound"
+msgstr "Composite Score"
+
+msgid "charts.scores_title"
+msgstr "Comparative Scores (12 models)"
+
+msgid "charts.score_axis"
+msgstr "Score"
+
+msgid "charts.historic"
+msgstr "Historical"
+
+msgid "charts.forecast"
+msgstr "Forecast"
+
+msgid "charts.date_axis"
+msgstr "Date"
+
+msgid "charts.kg_axis"
+msgstr "kg"
+
+msgid "charts.cv_title"
+msgstr "MAE in Cross-Validation (Walk-Forward)"
+
+msgid "charts.cv_mae_axis"
+msgstr "MAE (kg)"
+
+msgid "charts.r2_title"
+msgstr "R² by Model"
+
+msgid "chat.title"
+msgstr "Help"
+
+msgid "chat.suggest_metrics"
+msgstr "What do the metrics mean?"
+
+msgid "chat.suggest_winner"
+msgstr "Which model won?"
+
+msgid "chat.suggest_cv"
+msgstr "What is cross-validation?"
+
+msgid "chat.suggest_models"
+msgstr "Why 12 models?"
+
+msgid "chat.placeholder"
+msgstr "Ask about metrics, models, or results..."
+
+msgid "chat.mic_placeholder"
+msgstr "🎤 Record audio"
+
+msgid "chat.listening"
+msgstr "Listening..."
+
+msgid "chat.thinking"
+msgstr "Thinking..."
+
+msgid "chat.clear"
+msgstr "Clear chat"
+
+msgid "chat.empty_question"
+msgstr "Type a question to get started."
+
+msgid "chat.fallback"
+msgstr ""
+"I can't answer that right now. Try asking about metrics (MAE, RMSE, R²), "
+"statistical tests (ADF, Diebold-Mariano), the dataset, the model ranking, or"
+" how to use the dashboard."
+
+msgid "chat.ai_not_configured"
+msgstr ""
+"Extended AI is not configured. The administrator must set GEMINI_API_KEY to "
+"enable AI-powered responses. In the meantime, the FAQ covers the most "
+"frequent questions."
+
+msgid "chat.ai_rate_limited"
+msgstr "Question limit reached. Please wait a moment before asking again."
+
+msgid "chat.ai_error"
+msgstr "The AI could not respond right now. Try again or check the FAQ."
+
+msgid "chat.stt_not_understood"
+msgstr ""
+"Could not understand the audio. Try speaking more clearly or use text input."
+
+msgid "chat.stt_no_internet"
+msgstr "No internet connection. Voice recognition requires internet access."
+
+msgid "chat.stt_error"
+msgstr "Error processing audio. Try text input or check your microphone."

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page settings-page">
+    <h1 data-i18n="settings.title">Configuracion</h1>
+    <h2 data-i18n="settings.theme_title">Tema</h2>
+    <button class="btn" onclick="document.querySelector('button.theme-toggle').click()">Cambiar tema</button>
+    <h2 data-i18n="settings.about">Acerca de</h2>
+    <p data-i18n="settings.about_text">Forecast Benchmark. Software de validacion de pipeline de forecasting.</p>
+</div>
+{% endblock %}

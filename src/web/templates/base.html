@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es" id="html-root">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forecast Benchmark</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="/static/vendor/chart.umd.min.js" defer></script>
+    <script src="/static/js/app.js" defer></script>
+</head>
+<body data-page="{{ page_id }}">
+<div class="app-layout">
+    <aside class="sidebar">
+        <div class="sidebar-brand">📊 Forecast Bench</div>
+        <div class="lang-selector">
+            <button id="btn-lang-es" onclick="App.setLang('es')">🇪🇸 ES</button>
+            <button id="btn-lang-en" onclick="App.setLang('en')">🇬🇧 EN</button>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="/" class="nav-link" id="nav-home">🏠 <span data-i18n="sidebar.page_home">Inicio</span></a>
+            <a href="/comparativa" class="nav-link" id="nav-comparativa">📋 <span data-i18n="sidebar.page_comparativa">Comparativa</span></a>
+            <a href="/forecast" class="nav-link" id="nav-forecast">📈 <span data-i18n="sidebar.page_forecast">Pronostico</span></a>
+            <a href="/validacion" class="nav-link" id="nav-validacion">🔬 <span data-i18n="sidebar.page_validacion">Validacion</span></a>
+            <a href="/eda" class="nav-link" id="nav-eda">📊 <span data-i18n="sidebar.page_eda">EDA</span></a>
+            <a href="/reportes" class="nav-link" id="nav-reportes">📥 <span data-i18n="sidebar.page_reportes">Reportes</span></a>
+            <a href="/settings" class="nav-link" id="nav-settings">⚙️ <span data-i18n="sidebar.page_settings">Configuracion</span></a>
+        </nav>
+        <div class="sidebar-footer">
+            <button class="theme-toggle" onclick="App.toggleTheme()" id="theme-btn">
+                <span id="theme-label">🌙 Oscuro</span>
+            </button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <aside class="chat-panel" id="chat-panel">
+        <div class="chat-header">
+            <span data-i18n="chat.title">Ayuda</span>
+            <button onclick="App.toggleChat()" class="chat-close">×</button>
+        </div>
+        <div class="chat-suggestions">
+            <button onclick='App.ask("¿Qué significan las métricas?")' data-i18n="chat.suggest_metrics">Metricas</button>
+            <button onclick='App.ask("¿Qué modelo ganó?")' data-i18n="chat.suggest_winner">Ganador</button>
+            <button onclick='App.ask("¿Qué es cross-validation?")' data-i18n="chat.suggest_cv">CV</button>
+            <button onclick='App.ask("¿Por qué 12 modelos?")' data-i18n="chat.suggest_models">Modelos</button>
+        </div>
+        <div class="chat-messages" id="chat-messages"></div>
+        <div id="chat-loading" class="chat-msg assistant" style="display:none"><div class="msg-content"><em data-i18n="chat.thinking">Pensando...</em></div></div>
+        <div class="chat-input-row">
+            <input type="text" id="chat-input" placeholder="Pregunta sobre metricas, modelos..." class="chat-input" onkeydown="if(event.key==='Enter')App.sendMessage()">
+            <button onclick="App.sendMessage()" class="chat-send">➤</button>
+            <button onclick="App.startVoice()" id="mic-btn" class="chat-mic">🎤</button>
+        </div>
+        <button onclick="App.clearChat()" class="chat-clear" data-i18n="chat.clear">Limpiar chat</button>
+    </aside>
+</div>
+</body>
+</html>

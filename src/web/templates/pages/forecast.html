@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page forecast-page">
+    <h1 data-i18n="forecast.title">Pronostico</h1>
+    <p class="subtitle" data-i18n="forecast.subtitle">Prediccion multi-step con el modelo ganador.</p>
+    <label data-i18n="forecast.horizon_label">Horizonte (dias):</label>
+    <input type="range" id="forecast-horizon" min="7" max="30" value="7" step="1" oninput="updateForecast(this.value)">
+    <span id="horizon-value">7</span> dias
+    <canvas id="forecastChart" height="400"></canvas>
+    <details><summary data-i18n="forecast.table_expander">Ver datos</summary>
+    <div id="forecast-table-wrapper"></div></details>
+</div>
+{% endblock %}

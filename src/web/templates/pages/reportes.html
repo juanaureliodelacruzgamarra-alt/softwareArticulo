@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page reportes-page">
+    <h1 data-i18n="reportes.title">Descargar Reportes</h1>
+    <p class="subtitle" data-i18n="reportes.subtitle">Resultados en PDF, Word y Excel.</p>
+    <div class="download-cards">
+        <div class="download-card"><h3>Excel</h3><p data-i18n="reportes.excel_desc">Tabla comparativa + CV + pruebas.</p><a href="/api/reports/download/resultados.xlsx" class="btn-download">Descargar Excel</a></div>
+        <div class="download-card"><h3>Word</h3><p data-i18n="reportes.word_desc">Documento con tablas y graficos.</p><a href="/api/reports/download/resultados.docx" class="btn-download">Descargar Word</a></div>
+        <div class="download-card"><h3>PDF</h3><p data-i18n="reportes.pdf_desc">Reporte A4 landscape.</p><a href="/api/reports/download/resultados.pdf" class="btn-download">Descargar PDF</a></div>
+    </div>
+</div>
+{% endblock %}

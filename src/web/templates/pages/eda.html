@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page eda-page">
+    <h1 data-i18n="eda.title">EDA</h1>
+    <p class="subtitle" data-i18n="eda.subtitle">Figuras del analisis exploratorio.</p>
+    <h2 data-i18n="eda.acf_title">Autocorrelacion (ACF)</h2>
+    <img src="/api/reports/download/acf_chart.png" style="max-width:100%">
+    <h2 data-i18n="eda.scores_title">Scores Comparativos</h2>
+    <img src="/api/reports/download/scores_chart.png" style="max-width:100%">
+</div>
+{% endblock %}
