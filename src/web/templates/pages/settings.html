@@ -1,10 +1,39 @@
 {% extends "base.html" %}
 {% block content %}
 <div class="page settings-page">
-    <h1 data-i18n="settings.title">Configuracion</h1>
-    <h2 data-i18n="settings.theme_title">Tema</h2>
-    <button class="btn" onclick="document.querySelector('button.theme-toggle').click()">Cambiar tema</button>
-    <h2 data-i18n="settings.about">Acerca de</h2>
-    <p data-i18n="settings.about_text">Forecast Benchmark. Software de validacion de pipeline de forecasting.</p>
+    <div class="page-head">
+        <span class="eyebrow">⚙️ <span data-i18n="settings.eyebrow">Preferencias</span></span>
+        <h1 data-i18n="settings.title">Configuración</h1>
+        <p class="subtitle" data-i18n="settings.subtitle">Personaliza la apariencia e idioma del panel.</p>
+    </div>
+
+    <div class="grid-2">
+        <div class="card card-pad">
+            <div class="section-title" style="margin-bottom:10px"><span class="ic">🎨</span><span data-i18n="settings.theme_title">Apariencia</span></div>
+            <p class="section-desc" style="margin-bottom:16px" data-i18n="settings.theme_desc">Alterna entre modo claro y oscuro. Tu elección se guarda en este navegador.</p>
+            <button class="btn ghost" onclick="App.toggleTheme()"><span id="settings-theme-label">🌙</span> <span data-i18n="settings.theme_btn">Cambiar tema</span></button>
+        </div>
+        <div class="card card-pad">
+            <div class="section-title" style="margin-bottom:10px"><span class="ic">🌐</span><span data-i18n="settings.lang_title">Idioma</span></div>
+            <p class="section-desc" style="margin-bottom:16px" data-i18n="settings.lang_desc">Selecciona el idioma de la interfaz.</p>
+            <div style="display:flex;gap:10px">
+                <button class="btn ghost" onclick="App.setLang('es')">🇪🇸 Español</button>
+                <button class="btn ghost" onclick="App.setLang('en')">🇬🇧 English</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="card card-pad">
+            <div class="section-title" style="margin-bottom:12px"><span class="ic">ℹ️</span><span data-i18n="settings.about">Acerca de</span></div>
+            <p class="section-desc" data-i18n="settings.about_text">Forecast Benchmark — software de validación de pipeline de forecasting. Compara 12 modelos (ML, estadísticos e híbridos) sobre demanda diaria de retail.</p>
+            <div class="info-grid" style="margin-top:16px">
+                <div class="info-cell"><div class="k">Stack</div><div class="v" style="font-size:14px">FastAPI · Chart.js</div></div>
+                <div class="info-cell"><div class="k">Pipeline</div><div class="v" style="font-size:14px">scikit-learn · statsmodels</div></div>
+                <div class="info-cell"><div class="k" data-i18n="settings.version">Versión</div><div class="v" style="font-size:14px">1.0</div></div>
+                <div class="info-cell"><div class="k">Base</div><div class="v" style="font-size:14px">SIGECAM · UNT</div></div>
+            </div>
+        </div>
+    </div>
 </div>
 {% endblock %}

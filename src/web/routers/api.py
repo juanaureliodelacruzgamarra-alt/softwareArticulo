@@ -13,25 +13,48 @@ from fastapi.responses import FileResponse
 router = APIRouter(prefix="/api")
 
 # ── Cached pipeline data ──────────────────────────────────
+import threading
+
 _cache_comparativa = None
 _cache_validacion = None
 _cache_time = 0
 CACHE_TTL = 3600
+_cache_lock = threading.Lock()
+
+
+def pipeline_ready() -> bool:
+    """True solo cuando el pipeline completo (incl. validacion) esta cacheado."""
+    return _cache_time > 0 and _cache_validacion is not None
+
 
 def _get_pipeline_data():
     import time
     global _cache_comparativa, _cache_validacion, _cache_time
-    now = time.time()
-    if _cache_comparativa and (now - _cache_time) < CACHE_TTL:
+    # Solo un hilo entrena a la vez; el resto espera y reusa el cache.
+    with _cache_lock:
+        now = time.time()
+        if _cache_time > 0 and (now - _cache_time) < CACHE_TTL and _cache_validacion is not None:
+            return _cache_comparativa, _cache_validacion
+        from src.pipeline.dataset import construir_dataset
+        from src.pipeline.orquestador import generar_comparativa
+        from src.pipeline.validacion import generar_validacion
+        split = construir_dataset("data/dataset_publico.csv")
+        comp = generar_comparativa(split)
+        val = generar_validacion(split)
+        _cache_comparativa = comp
+        _cache_validacion = val
+        _cache_time = time.time()
         return _cache_comparativa, _cache_validacion
-    from src.pipeline.dataset import construir_dataset
-    from src.pipeline.orquestador import generar_comparativa
-    from src.pipeline.validacion import generar_validacion
-    split = construir_dataset("data/dataset_publico.csv")
-    _cache_comparativa = generar_comparativa(split)
-    _cache_validacion = generar_validacion(split)
-    _cache_time = now
-    return _cache_comparativa, _cache_validacion
+
+
+def warm_cache():
+    """Entrena y cachea el pipeline (llamar en background al arrancar)."""
+    try:
+        _get_pipeline_data()
+    except Exception as e:  # pragma: no cover
+        import traceback
+        print(f"[warm_cache] fallo el precalentamiento: {e}")
+        traceback.print_exc()
 
 
 @router.get("/pipeline")
@@ -102,10 +125,14 @@ def i18n_keys(lang: str = "es"):
         # Return ALL keys as a dict (the frontend needs some labels)
         import re
         keys = {}
-        with open(f"src/i18n/locales/{lang}/LC_MESSAGES/messages.po") as f:
+        # UTF-8 explicito: en Windows el default es cp1252 y falla con las tildes.
+        with open(f"src/i18n/locales/{lang}/LC_MESSAGES/messages.po", encoding="utf-8") as f:
             content = f.read()
-        for m in re.finditer(r'msgid "(.+?)"\nmsgstr "(.+?)"', content, re.DOTALL):
+        for m in re.finditer(r'msgid "(.+?)"\r?\nmsgstr "(.+?)"', content):
             keys[m.group(1)] = m.group(2)
         return {"lang": lang, "keys": keys}
-    except Exception:
+    except Exception as e:
+        import traceback
+        print(f"[i18n_keys] fallo parseando {lang}: {e}")
+        traceback.print_exc()
         return {"lang": lang, "keys": {}}

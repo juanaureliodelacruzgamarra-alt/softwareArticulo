@@ -1,10 +1,33 @@
 {% extends "base.html" %}
 {% block content %}
 <div class="page comparativa-page">
-    <h1 data-i18n="comparativa.title">Tabla Comparativa</h1>
-    <p class="subtitle" data-i18n="comparativa.subtitle">Comparacion de 12 modelos.</p>
-    <div id="ranking-table-wrapper"><p>Cargando datos...</p></div>
-    <h2 data-i18n="comparativa.chart_title">Scores</h2>
-    <canvas id="scoresChart" height="400"></canvas>
+    <div class="page-head">
+        <span class="eyebrow">📋 <span data-i18n="comparativa.eyebrow">Benchmark</span></span>
+        <h1 data-i18n="comparativa.title">Tabla Comparativa</h1>
+        <p class="subtitle" data-i18n="comparativa.subtitle">Ranking unificado de 12 modelos por score compuesto.</p>
+    </div>
+
+    <div class="grid-2">
+        <div class="chart-card">
+            <div class="chart-head">
+                <div class="chart-title"><span class="ic">📊</span><span data-i18n="comparativa.chart_title">Score compuesto por modelo</span></div>
+            </div>
+            <div class="chart-box h520"><canvas id="scoresChart"></canvas></div>
+        </div>
+        <div class="chart-card">
+            <div class="chart-head">
+                <div class="chart-title"><span class="ic">🎯</span><span data-i18n="comparativa.scatter_title">Precisión vs. error (R² / MAE)</span></div>
+                <div class="chart-legend" id="scatter-legend"></div>
+            </div>
+            <div class="chart-box h520"><canvas id="scatterChart"></canvas></div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-head">
+            <div class="section-title"><span class="ic">🏁</span><span data-i18n="comparativa.table_title">Ranking detallado</span></div>
+        </div>
+        <div id="ranking-table-wrapper" class="table-wrap"><div class="skeleton sk-row"></div><div class="skeleton sk-row"></div><div class="skeleton sk-row"></div><div class="skeleton sk-row"></div></div>
+    </div>
 </div>
 {% endblock %}

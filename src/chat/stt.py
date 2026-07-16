@@ -5,7 +5,7 @@ from __future__ import annotations
 import io
 import logging
 
-import speech_recognition as sr
+import speech_recognition as sr  # requiere el paquete 'speech_recognition' (opcional)
 
 log = logging.getLogger(__name__)
 

@@ -43,7 +43,7 @@ def test_all_keys_used_in_code(po_es):
     used_keys = set()
     src_dir = "src"
     for py_file in glob.glob(f"{src_dir}/**/*.py", recursive=True):
-        with open(py_file) as f:
+        with open(py_file, encoding="utf-8") as f:
             content = f.read()
         # Match t("key") and t('key')
         found = re.findall(r't\(["\']([^"\']+)["\']', content)

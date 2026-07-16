@@ -1,13 +1,34 @@
 {% extends "base.html" %}
 {% block content %}
 <div class="page forecast-page">
-    <h1 data-i18n="forecast.title">Pronostico</h1>
-    <p class="subtitle" data-i18n="forecast.subtitle">Prediccion multi-step con el modelo ganador.</p>
-    <label data-i18n="forecast.horizon_label">Horizonte (dias):</label>
-    <input type="range" id="forecast-horizon" min="7" max="30" value="7" step="1" oninput="updateForecast(this.value)">
-    <span id="horizon-value">7</span> dias
-    <canvas id="forecastChart" height="400"></canvas>
-    <details><summary data-i18n="forecast.table_expander">Ver datos</summary>
-    <div id="forecast-table-wrapper"></div></details>
+    <div class="page-head">
+        <span class="eyebrow">📈 <span data-i18n="forecast.eyebrow">Predicción</span></span>
+        <h1 data-i18n="forecast.title">Pronóstico</h1>
+        <p class="subtitle" data-i18n="forecast.subtitle">Predicción multi-step recursiva con el modelo ganador.</p>
+    </div>
+
+    <div class="control-bar">
+        <label data-i18n="forecast.horizon_label">Horizonte de pronóstico</label>
+        <input type="range" id="forecast-horizon" min="7" max="30" value="7" step="1" oninput="updateForecast(this.value)">
+        <span class="horizon-pill"><span id="horizon-value">7</span> <span data-i18n="forecast.days">días</span></span>
+    </div>
+
+    <div class="metrics-row" id="forecast-kpis" style="margin-bottom:18px"></div>
+
+    <div class="chart-card">
+        <div class="chart-head">
+            <div class="chart-title"><span class="ic">📈</span><span data-i18n="forecast.chart_title">Histórico y proyección</span></div>
+            <div class="chart-legend">
+                <span class="lg"><span class="dot" style="background:var(--chart-1)"></span><span data-i18n="forecast.legend_hist">Histórico</span></span>
+                <span class="lg"><span class="dot" style="background:var(--rose)"></span><span data-i18n="forecast.legend_fc">Pronóstico</span></span>
+            </div>
+        </div>
+        <div class="chart-box h420"><canvas id="forecastChart"></canvas></div>
+    </div>
+
+    <details class="data-details">
+        <summary data-i18n="forecast.table_expander">Ver datos del pronóstico</summary>
+        <div class="dd-body"><div id="forecast-table-wrapper" class="table-wrap"></div></div>
+    </details>
 </div>
 {% endblock %}

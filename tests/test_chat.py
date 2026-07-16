@@ -74,11 +74,9 @@ def test_ai_provider_not_configured():
 
 def test_stt_error_messages():
     """Verifica que las claves i18n de errores STT existen en ambos idiomas."""
-    from src.i18n import t, set_lang
-    import streamlit as st
+    from src.i18n import t
 
     for lang in ["es", "en"]:
-        st.session_state.lang = lang
         for key in [
             "chat.stt_not_understood", "chat.stt_no_internet",
             "chat.stt_error", "chat.ai_not_configured",

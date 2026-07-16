@@ -23,6 +23,16 @@ app.mount("/static", StaticFiles(directory=static_dir), name="static")
 app.include_router(web.router)
 app.include_router(api.router)
 
+
+@app.on_event("startup")
+def _prewarm_pipeline():
+    """Precalienta el cache del pipeline en un hilo aparte para que la
+    primera carga de la pagina no espere ~15s de entrenamiento."""
+    import threading
+    threading.Thread(target=api.warm_cache, daemon=True).start()
+
+
 @app.get("/health")
 def health():
-    return {"status": "ok", "app": "Forecast Benchmark", "version": "1.0"}
+    return {"status": "ok", "app": "Forecast Benchmark", "version": "1.0",
+            "pipeline_ready": api.pipeline_ready()}

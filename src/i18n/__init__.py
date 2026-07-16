@@ -15,7 +15,10 @@ import gettext
 import logging
 from pathlib import Path
 
-import streamlit as st
+try:  # streamlit es opcional: solo se usa para el estado de sesion del dashboard Streamlit.
+    import streamlit as st           # type: ignore
+except ModuleNotFoundError:          # la app web FastAPI pasa `lang` explicito y no lo necesita.
+    st = None
 
 log = logging.getLogger(__name__)
 
@@ -28,6 +31,8 @@ SUPPORTED = {"es", "en"}
 
 def _current_lang() -> str:
     """Obtiene el idioma activo desde st.session_state, con fallback a 'es'."""
+    if st is None:
+        return FALLBACK_LANG
     lang = st.session_state.get("lang", FALLBACK_LANG)
     if lang not in SUPPORTED:
         lang = FALLBACK_LANG
@@ -36,7 +41,7 @@ def _current_lang() -> str:
 
 def set_lang(lang: str) -> None:
     """Cambia el idioma activo. Persiste en st.session_state."""
-    if lang in SUPPORTED:
+    if st is not None and lang in SUPPORTED:
         st.session_state.lang = lang
 
 

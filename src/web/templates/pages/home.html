@@ -1,18 +1,56 @@
 {% extends "base.html" %}
 {% block content %}
 <div class="page home-page">
-    <h1 data-i18n="home.title">Resumen Ejecutivo</h1>
-    <p class="subtitle" data-i18n="home.subtitle">Resultados del pipeline de forecasting.</p>
-    <div class="metrics-row" id="home-metrics">
-        <div class="metric-card"><span class="metric-label" data-i18n="home.school">Escuela</span><span class="metric-value" id="m-school">--</span></div>
-        <div class="metric-card"><span class="metric-label" data-i18n="home.family">Familia</span><span class="metric-value" id="m-family">--</span></div>
-        <div class="metric-card"><span class="metric-label" data-i18n="home.r2_score">R2 Score</span><span class="metric-value" id="m-r2">--</span></div>
-        <div class="metric-card"><span class="metric-label" data-i18n="home.mae">MAE (kg)</span><span class="metric-value" id="m-mae">--</span></div>
-        <div class="metric-card"><span class="metric-label" data-i18n="home.total_models">Total modelos</span><span class="metric-value" id="m-total">--</span></div>
+    <div class="page-head">
+        <span class="eyebrow">📊 <span data-i18n="home.eyebrow">Dashboard</span></span>
+        <h1 data-i18n="home.title">Resumen Ejecutivo</h1>
+        <p class="subtitle" data-i18n="home.subtitle">Comparación de 12 modelos de forecasting sobre demanda diaria.</p>
     </div>
-    <h2 data-i18n="home.rank_title">Top 5</h2>
-    <div id="home-top5-wrapper"><p>Cargando datos del pipeline...</p></div>
-    <h2 data-i18n="home.dataset_title">Dataset</h2>
-    <div id="home-dataset" class="dataset-info"></div>
+
+    <div id="winner-slot"><div class="skeleton" style="height:118px;border-radius:20px"></div></div>
+
+    <div class="metrics-row" id="home-metrics" style="margin-top:18px">
+        <div class="metric-card">
+            <div class="metric-top"><span class="metric-label" data-i18n="home.school">Escuela</span><span class="metric-ic">🎓</span></div>
+            <div class="metric-value" id="m-school">--</div>
+            <div class="metric-sub" data-i18n="home.school_sub">Categoría del líder</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-top"><span class="metric-label" data-i18n="home.r2_score">R² Score</span><span class="metric-ic">🎯</span></div>
+            <div class="metric-value accent" id="m-r2">--</div>
+            <div class="metric-sub" data-i18n="home.r2_sub">Varianza explicada (test)</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-top"><span class="metric-label" data-i18n="home.mae">MAE (kg)</span><span class="metric-ic">📉</span></div>
+            <div class="metric-value" id="m-mae">--</div>
+            <div class="metric-sub" data-i18n="home.mae_sub">Error absoluto medio</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-top"><span class="metric-label" data-i18n="home.total_models">Modelos</span><span class="metric-ic">🧩</span></div>
+            <div class="metric-value" id="m-total">--</div>
+            <div class="metric-sub" data-i18n="home.total_sub">ML · estadísticos · híbridos</div>
+        </div>
+    </div>
+
+    <div class="grid-2 section">
+        <div class="chart-card">
+            <div class="chart-head">
+                <div class="chart-title"><span class="ic">🏅</span><span data-i18n="home.rank_title">Top 5 modelos</span></div>
+                <a href="/comparativa" class="section-desc" data-i18n="home.rank_link">Ver todo →</a>
+            </div>
+            <div id="home-top5-wrapper" class="table-wrap"><div class="skeleton sk-row"></div><div class="skeleton sk-row"></div><div class="skeleton sk-row"></div></div>
+        </div>
+        <div class="chart-card">
+            <div class="chart-head"><div class="chart-title"><span class="ic">📊</span><span data-i18n="home.scores_title">Scores compuestos</span></div></div>
+            <div class="chart-box h340"><canvas id="homeScoresChart"></canvas></div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-head">
+            <div class="section-title"><span class="ic">🗂️</span><span data-i18n="home.dataset_title">Dataset y features</span></div>
+        </div>
+        <div id="home-dataset"><div class="skeleton" style="height:90px"></div></div>
+    </div>
 </div>
 {% endblock %}

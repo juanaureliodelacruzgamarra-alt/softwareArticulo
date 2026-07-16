@@ -1,11 +1,23 @@
 {% extends "base.html" %}
 {% block content %}
 <div class="page eda-page">
-    <h1 data-i18n="eda.title">EDA</h1>
-    <p class="subtitle" data-i18n="eda.subtitle">Figuras del analisis exploratorio.</p>
-    <h2 data-i18n="eda.acf_title">Autocorrelacion (ACF)</h2>
-    <img src="/api/reports/download/acf_chart.png" style="max-width:100%">
-    <h2 data-i18n="eda.scores_title">Scores Comparativos</h2>
-    <img src="/api/reports/download/scores_chart.png" style="max-width:100%">
+    <div class="page-head">
+        <span class="eyebrow">📊 <span data-i18n="eda.eyebrow">Exploración</span></span>
+        <h1 data-i18n="eda.title">Análisis Exploratorio</h1>
+        <p class="subtitle" data-i18n="eda.subtitle">Figuras generadas por el pipeline.</p>
+    </div>
+
+    <div class="grid-2">
+        <div class="figure-card">
+            <div class="fig-head"><span>📈</span><span data-i18n="eda.acf_title">Autocorrelación (ACF)</span></div>
+            <div class="fig-body"><img src="/api/reports/download/acf_chart.png" alt="ACF chart" loading="lazy"></div>
+            <div class="fig-cap" data-i18n="eda.acf_cap">Correlación de la serie consigo misma en distintos rezagos — revela estacionalidad y memoria temporal.</div>
+        </div>
+        <div class="figure-card">
+            <div class="fig-head"><span>🏆</span><span data-i18n="eda.scores_title">Scores Comparativos</span></div>
+            <div class="fig-body"><img src="/api/reports/download/scores_chart.png" alt="Scores chart" loading="lazy"></div>
+            <div class="fig-cap" data-i18n="eda.scores_cap">Score compuesto de cada modelo evaluado en el conjunto de prueba.</div>
+        </div>
+    </div>
 </div>
 {% endblock %}
